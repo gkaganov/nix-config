@@ -15,6 +15,7 @@
   };
 
   outputs = inputs@{ nixpkgs, ... }: {
+
     nixosConfigurations.battlestation = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = {
@@ -24,6 +25,17 @@
       };
       modules = [ ./hosts/battlestation ];
     };
+
+    nixosConfigurations.work = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = {
+        inherit inputs;
+        hostName = "work";
+	userName = "nixos";
+      };
+      modules = [ ./hosts/work ];
+    };
+
   };
 }
 

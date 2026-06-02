@@ -405,9 +405,9 @@
 
           output = {
             "*" = {
-              mode = "3840x2160";
-              scale = "2";
-              bg = "/home/nixos/japan4k.jpg fill";
+              mode = "1920x1200";
+              scale = "1";
+              bg = "/home/nixos/projects/nix-config/modules/sway/media/japan4k.jpg fill";
             };
           };
 
